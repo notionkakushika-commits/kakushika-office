@@ -92,10 +92,18 @@ Notion と AI を使って、教養と学習を効率よく行う方法を伝え
 
 ## 6. 公開手順（GitHub Pages）
 
-1. この `site/` の中身（`index.html` と `assets/`）をリポジトリ直下に配置。
-2. `git add . && git commit -m "..." && git push`
-3. GitHub の Settings → Pages で公開ブランチを指定。
-4. 独自ドメインを当てる場合は `CNAME` ファイルを追加し DNS 設定。
+- **リポジトリ名: `kakushika-office`**（別事業。医療系 `rinsho-tools` とは別リポジトリ）
+- **作業場所: `~/Documents/Claude/Projects/kakushika-office`**（先生の定位置。git初期化済み・branch `main`）
+  - ※ このフォルダはクラウド同期される場合があるが、公開後は push 済みの GitHub が真の保管場所。`.git` の同期競合が起きたら、GitHub から clone し直すのが安全。
+- 公開URL（予定）: `<ユーザー名>.github.io/kakushika-office/`
+
+手順:
+1. `index.html` と `assets/` はリポジトリ直下に配置済み（`_original.html` 等の比較用一時ファイルは `.gitignore` で除外）。
+2. GitHub で Public リポジトリ `kakushika-office` を作成 → `git remote add origin <URL>` → `git push -u origin main`
+3. GitHub の Settings → Pages で `main / (root)` を公開指定。
+4. 以降は「編集 → `git commit` → `git push`」で数十秒後に自動反映。
+5. 予約・購入などの実処理は静的サイトで動かせないため、外部サービスのURLへ `href` で橋渡し（ボタンの `id`: `booking-link` / `booking-link-foot` / `booking-link-nav` / `shop-link` / `method-link` を差し替え）。
+6. 独自ドメインを当てる場合は `CNAME` ファイルを追加し DNS 設定。
 
 ---
 
